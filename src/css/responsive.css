@@ -1,0 +1,264 @@
+/* ============================================================================
+   A LITTLE SURPRISE FOR YOU — RESPONSIVE LAYOUT REFINEMENTS
+   Optimized for Android phones, iPhones, Tablets, Laptops & Large Screens
+============================================================================ */
+
+/* Small Mobile Screens (<= 480px) */
+@media (max-width: 480px) {
+  .site-chrome {
+    top: calc(12px + var(--safe-top));
+    right: 12px;
+  }
+
+  .music-toggle {
+    padding: 7px 12px;
+    min-height: 38px;
+    font-size: 0.66rem;
+    gap: 7px;
+  }
+
+  .scene {
+    padding: calc(58px + var(--safe-top)) 16px calc(68px + var(--safe-bottom));
+  }
+
+  .intro-loader {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 24px;
+  }
+
+  .intro-cta-wrap {
+    margin-top: 30px;
+  }
+
+  .btn-surprise {
+    width: min(100%, 300px);
+    padding: 14px 24px;
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
+  }
+
+  .heart-copy {
+    margin-top: min(42vh, 260px);
+  }
+
+  .photo-frame--cinema {
+    padding: 7px;
+    border-radius: 16px;
+  }
+
+  .photo-frame--keepsake {
+    padding: 10px;
+  }
+
+  .photo-frame__mat {
+    padding: 5px;
+  }
+
+  .photo-img {
+    max-width: 88vw;
+    max-height: 46dvh;
+  }
+
+  .photo-placeholder {
+    width: 84vw;
+    padding: 18px;
+  }
+
+  .photo-placeholder--keepsake {
+    width: 78vw;
+    max-height: 44dvh;
+  }
+
+  .photo-caption {
+    margin-top: 16px;
+  }
+
+  .letter-panel {
+    max-height: 62dvh;
+    padding: 18px 18px 14px;
+  }
+
+  .letter-header {
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .letter-body-scroll {
+    min-height: 180px;
+  }
+
+  .countdown-box {
+    width: 100%;
+    padding: 14px 12px;
+  }
+
+  .countdown-unit {
+    min-width: 46px;
+  }
+
+  .countdown-sep {
+    transform: translateY(-4px);
+  }
+
+  .btn-cinematic {
+    padding: 11px 22px;
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+  }
+
+  .scene-nav-cue {
+    margin-top: 20px;
+  }
+
+  .finale-stage {
+    gap: 12px;
+  }
+
+  .finale-heart-emblem {
+    width: 56px;
+    height: 56px;
+  }
+
+  .finale-heart-svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  .finale-message {
+    gap: 10px;
+  }
+
+  .finale-footer {
+    margin-top: 10px;
+    gap: 12px;
+  }
+
+  .scene-progress {
+    bottom: calc(12px + var(--safe-bottom));
+    gap: 8px;
+    padding: 7px 12px;
+  }
+}
+
+/* Short Viewport Heights (e.g. iPhone SE, small laptops, landscape phones) */
+@media (max-height: 700px) {
+  .scene {
+    padding-top: calc(54px + var(--safe-top));
+    padding-bottom: calc(62px + var(--safe-bottom));
+  }
+
+  .intro-loader {
+    margin-bottom: 18px;
+  }
+
+  .intro-title-block {
+    margin-top: 16px;
+  }
+
+  .intro-cta-wrap {
+    margin-top: 24px;
+  }
+
+  .heart-copy {
+    margin-top: min(38vh, 210px);
+  }
+
+  .photo-img {
+    max-height: 44dvh;
+  }
+
+  .photo-placeholder {
+    max-height: 42dvh;
+  }
+
+  .letter-panel {
+    max-height: 58dvh;
+  }
+
+  .scene-nav-cue {
+    margin-top: 16px;
+  }
+
+  .finale-stage {
+    gap: 10px;
+  }
+
+  .finale-heart-emblem {
+    width: 52px;
+    height: 52px;
+  }
+
+  .finale-message {
+    gap: 8px;
+  }
+}
+
+/* Landscape Mobile Orientation */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ambient-glow {
+    opacity: 0.28;
+  }
+
+  .heart-copy {
+    margin-top: 28vh;
+  }
+
+  .photo-img {
+    max-height: 42dvh;
+  }
+
+  .photo-caption {
+    margin-top: 10px;
+    font-size: 1.1rem;
+  }
+
+  .letter-panel {
+    max-height: 56dvh;
+    padding: 14px 20px;
+  }
+
+  .letter-text {
+    font-size: 1.18rem;
+    line-height: 1.48;
+  }
+
+  .finale-heart-emblem {
+    display: none;
+  }
+}
+
+/* Tablet & Desktop Polish (>= 768px) */
+@media (min-width: 768px) {
+  .site-chrome {
+    top: 26px;
+    right: 30px;
+  }
+
+  .scene-progress {
+    bottom: 24px;
+    gap: 12px;
+    padding: 9px 18px;
+  }
+
+  .photo-img {
+    max-width: min(76vw, 680px);
+    max-height: 56dvh;
+  }
+
+  .letter-panel {
+    max-height: 64dvh;
+  }
+}
+
+/* Large Cinema Displays (>= 1280px) */
+@media (min-width: 1280px) {
+  .photo-img {
+    max-width: 740px;
+    max-height: 58dvh;
+  }
+
+  .letter-stage {
+    max-width: 720px;
+  }
+}

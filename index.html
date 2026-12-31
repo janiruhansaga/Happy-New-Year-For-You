@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080608" />
+  <meta name="description" content="A Little Surprise For You — A personal New Year 2027 cinematic experience dedicated to Sithmi." />
+  <title>A Little Surprise For You ❤️</title>
+
+  <!-- Minimal Rose-Gold Heart Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080608'/%3E%3Cpath d='M32 50s-16-10.2-21-19.2C7.3 24.2 10.6 15 19 15c5.2 0 9.4 3.1 13 7.6C35.6 18.1 39.8 15 45 15c8.4 0 11.7 9.2 8 15.8C48 39.8 32 50 32 50z' fill='%23E8A0B8'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Playfair Display, Cormorant Garamond, Dancing Script, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Dancing+Script:wght@400;500;600&family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="src/css/style.css" />
+  <link rel="stylesheet" href="src/css/responsive.css" />
+</head>
+<body class="scene-state-0">
+  <!-- Full-Screen Interactive Canvas Layer (Stardust, Heart Formation, Rose Petals, Fireworks) -->
+  <canvas id="ambient-canvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Cinematic Atmospheric Lighting & Subtle Film Grain -->
+  <div class="atmosphere-layer" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--primary"></div>
+    <div class="ambient-glow ambient-glow--secondary"></div>
+    <div class="cinema-vignette"></div>
+    <div class="film-grain"></div>
+  </div>
+
+  <!-- Minimal Persistent Chrome: Top-Right Music Control -->
+  <header class="site-chrome" aria-label="Experience controls">
+    <div class="music-control-wrap">
+      <button
+        id="btn-music-toggle"
+        class="music-toggle"
+        type="button"
+        aria-label="Toggle background music"
+        aria-pressed="false"
+        title="Toggle background music"
+      >
+        <span class="music-icon music-icon--muted" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+            <line x1="2" y1="2" x2="22" y2="22" class="music-slash"></line>
+          </svg>
+        </span>
+        <span class="music-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span class="music-label" id="music-status-label">Sound Off</span>
+      </button>
+      <div id="music-toast" class="music-toast" role="status" aria-live="polite"></div>
+    </div>
+  </header>
+
+  <!-- Main 7-Scene Cinematic Stage -->
+  <main id="stage" class="stage" aria-live="polite">
+    <!-- ================================================================
+         SCENE 01 — MYSTERIOUS INTRO
+    ================================================================= -->
+    <section
+      id="scene-intro"
+      class="scene scene--intro is-active"
+      data-scene-index="0"
+      aria-label="Introduction"
+    >
+      <div class="scene-inner scene-inner--narrow">
+        <div class="intro-loader" id="intro-loader" aria-hidden="true">
+          <span class="loader-ring"></span>
+          <span class="loader-core"></span>
+        </div>
+
+        <div class="intro-typewriter-block">
+          <p class="intro-whisper" id="intro-line-1" aria-label="Hey Sithmi..."></p>
+          <p class="intro-subwhisper" id="intro-line-2" aria-label="I made something special for you."></p>
+        </div>
+
+        <div class="intro-title-block" id="intro-title-block">
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+          <h1 class="intro-main-title" id="intro-main-title">
+            A Little Surprise For You <span class="heart-accent" aria-hidden="true">❤️</span>
+          </h1>
+        </div>
+
+        <div class="intro-cta-wrap" id="intro-cta-wrap">
+          <button
+            id="btn-open-surprise"
+            class="btn-surprise"
+            type="button"
+          >
+            <span class="btn-surprise__glow" aria-hidden="true"></span>
+            <span class="btn-surprise__shimmer" aria-hidden="true"></span>
+            <span class="btn-surprise__text" id="intro-cta-text">OPEN YOUR SURPRISE</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 02 — CINEMATIC HEART REVEAL
+    ================================================================= -->
+    <section
+      id="scene-heart"
+      class="scene scene--heart"
+      data-scene-index="1"
+      aria-label="Heart Reveal"
+      aria-hidden="true"
+    >
+      <div class="heart-camera" id="heart-camera">
+        <div class="heart-light-rays" aria-hidden="true"></div>
+        <div class="heart-halo" aria-hidden="true"></div>
+
+        <div class="scene-inner heart-copy">
+          <p class="heart-line heart-line--first" id="heart-line-1">
+            Before this new year begins...
+          </p>
+          <h2 class="heart-line heart-line--second" id="heart-line-2">
+            There's something I want you to know.
+          </h2>
+        </div>
+      </div>
+
+      <div class="scene-nav-cue scene-nav-cue--subtle" id="heart-continue-wrap">
+        <button id="btn-heart-continue" class="btn-ghost" type="button">
+          <span>Continue</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="13 6 19 12 13 18"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 03 — FIRST PHOTO REVEAL
+    ================================================================= -->
+    <section
+      id="scene-photo-1"
+      class="scene scene--photo-one"
+      data-scene-index="2"
+      aria-label="First Special Photograph"
+      aria-hidden="true"
+    >
+      <div class="scene-inner photo-stage">
+        <figure class="photo-figure photo-figure--cinema" id="photo-1-figure">
+          <div class="photo-frame photo-frame--cinema" id="photo-1-frame">
+            <div class="photo-frame__aura" aria-hidden="true"></div>
+            <div class="photo-frame__viewport">
+              <img
+                id="photo-1-img"
+                class="photo-img"
+                src="public/images/photo1.jpg"
+                alt="One special moment"
+                decoding="async"
+              />
+              <div class="photo-placeholder" id="photo-1-placeholder" aria-label="Temporary placeholder for first photograph">
+                <div class="photo-placeholder__inner">
+                  <svg class="photo-placeholder__icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <circle cx="9" cy="10.5" r="1.5"></circle>
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.1 0L7 18"></path>
+                  </svg>
+                  <span class="photo-placeholder__title" id="photo-1-placeholder-title">First Special Photograph</span>
+                  <span class="photo-placeholder__hint" id="photo-1-placeholder-hint">Place your photo at public/images/photo1.jpg</span>
+                </div>
+              </div>
+              <div class="photo-sheen" aria-hidden="true"></div>
+            </div>
+          </div>
+          <figcaption class="photo-caption" id="photo-1-caption">
+            One special moment...
+          </figcaption>
+        </figure>
+
+        <div class="scene-nav-cue" id="photo-1-continue-wrap">
+          <button id="btn-photo-1-continue" class="btn-cinematic" type="button">
+            <span>Read My Letter</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 04 — PERSONAL LOVE LETTER
+    ================================================================= -->
+    <section
+      id="scene-letter"
+      class="scene scene--letter"
+      data-scene-index="3"
+      aria-label="Personal Love Letter"
+      aria-hidden="true"
+    >
+      <div class="scene-inner letter-stage">
+        <article class="letter-panel" id="letter-panel">
+          <div class="letter-panel__glow" aria-hidden="true"></div>
+          <div class="letter-header">
+            <span class="letter-kicker" id="letter-kicker">A Letter For You</span>
+            <div class="letter-seal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="letter-body-scroll" id="letter-body-scroll">
+            <div class="letter-text" id="letter-text" aria-live="off"></div>
+            <span class="letter-cursor" id="letter-cursor" aria-hidden="true"></span>
+          </div>
+
+          <div class="letter-actions">
+            <button id="btn-letter-reveal-all" class="btn-text-subtle" type="button">
+              Show full letter
+            </button>
+          </div>
+        </article>
+
+        <div class="scene-nav-cue" id="letter-continue-wrap">
+          <button id="btn-letter-continue" class="btn-cinematic" type="button">
+            <span>Next Memory</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 05 — SECOND PHOTO REVEAL
+    ================================================================= -->
+    <section
+      id="scene-photo-2"
+      class="scene scene--photo-two"
+      data-scene-index="4"
+      aria-label="Second Special Photograph"
+      aria-hidden="true"
+    >
+      <div class="scene-inner photo-stage photo-stage--keepsake">
+        <figure class="photo-figure photo-figure--keepsake" id="photo-2-figure">
+          <div class="keepsake-parallax" id="photo-2-parallax">
+            <div class="photo-frame photo-frame--keepsake" id="photo-2-frame">
+              <span class="corner-accent corner-accent--tl" aria-hidden="true"></span>
+              <span class="corner-accent corner-accent--tr" aria-hidden="true"></span>
+              <span class="corner-accent corner-accent--bl" aria-hidden="true"></span>
+              <span class="corner-accent corner-accent--br" aria-hidden="true"></span>
+
+              <div class="photo-frame__mat">
+                <div class="photo-frame__viewport photo-frame__viewport--keepsake">
+                  <img
+                    id="photo-2-img"
+                    class="photo-img"
+                    alt="Another little memory"
+                    decoding="async"
+                  />
+                  <div class="photo-placeholder photo-placeholder--keepsake" id="photo-2-placeholder" aria-label="Temporary placeholder for second photograph">
+                    <div class="photo-placeholder__inner">
+                      <svg class="photo-placeholder__icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 20.5s-7.5-4.8-9.8-9C.4 8.2 2.2 4 6 4c2.4 0 4.4 1.5 6 3.5C13.6 5.5 15.6 4 18 4c3.8 0 5.6 4.2 3.8 7.5-2.3 4.2-9.8 9-9.8 9z"></path>
+                      </svg>
+                      <span class="photo-placeholder__title" id="photo-2-placeholder-title">Second Special Photograph</span>
+                      <span class="photo-placeholder__hint" id="photo-2-placeholder-hint">Place your photo at public/images/photo2.jpg</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="photo-caption photo-caption--keepsake" id="photo-2-caption">
+            Another little memory to keep close to my heart.
+          </figcaption>
+        </figure>
+
+        <div class="scene-nav-cue" id="photo-2-continue-wrap">
+          <button id="btn-photo-2-continue" class="btn-cinematic" type="button">
+            <span>Step Into 2027</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 06 — NEW YEAR CELEBRATION (2026 -> 2027)
+    ================================================================= -->
+    <section
+      id="scene-newyear"
+      class="scene scene--newyear"
+      data-scene-index="5"
+      aria-label="New Year 2027 Celebration"
+      aria-hidden="true"
+    >
+      <div class="scene-inner newyear-stage">
+        <p class="newyear-goodbye" id="newyear-goodbye">Goodbye 2026...</p>
+
+        <div class="newyear-hello-wrap" id="newyear-hello-wrap">
+          <div class="ornament-divider ornament-divider--gold" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-star">✦</span>
+            <span class="ornament-line"></span>
+          </div>
+          <h2 class="newyear-hello" id="newyear-hello">HELLO 2027!</h2>
+        </div>
+
+        <!-- Live Accurate Countdown (automatically hidden on or after Jan 1, 2027) -->
+        <div class="countdown-box" id="countdown-box" hidden>
+          <p class="countdown-label" id="countdown-label">Counting every moment until 2027</p>
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-days">00</span>
+              <span class="countdown-name">Days</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-hours">00</span>
+              <span class="countdown-name">Hours</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-minutes">00</span>
+              <span class="countdown-name">Minutes</span>
+            </div>
+            <span class="countdown-sep" aria-hidden="true">:</span>
+            <div class="countdown-unit">
+              <span class="countdown-value" id="cd-seconds">00</span>
+              <span class="countdown-name">Seconds</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shown on or after Jan 1, 2027 00:00:00 -->
+        <p class="newyear-arrived" id="newyear-arrived" hidden>
+          A brand new year begins — wishing you light, warmth, and wonder.
+        </p>
+
+        <p class="newyear-tap-hint" id="newyear-tap-hint">
+          Tap anywhere in the sky to light a firework
+        </p>
+
+        <div class="scene-nav-cue" id="newyear-continue-wrap">
+          <button id="btn-newyear-continue" class="btn-cinematic btn-cinematic--gold" type="button">
+            <span>A Final Note For You</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SCENE 07 — FINAL ROMANTIC MESSAGE
+    ================================================================= -->
+    <section
+      id="scene-finale"
+      class="scene scene--finale"
+      data-scene-index="6"
+      aria-label="Final New Year Message"
+      aria-hidden="true"
+    >
+      <div class="scene-inner finale-stage">
+        <div class="finale-heart-emblem" id="finale-heart-emblem" aria-hidden="true">
+          <span class="finale-heart-aura"></span>
+          <svg class="finale-heart-svg" width="44" height="44" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </div>
+
+        <h2 class="finale-heading" id="finale-heading">
+          Happy New Year, Sithmi <span class="heart-accent" aria-hidden="true">❤️</span>
+        </h2>
+
+        <div class="finale-message" id="finale-message">
+          <p class="finale-line">May this new year bring you more smiles, more happiness, and countless beautiful moments.</p>
+          <p class="finale-line">And I hope I get to be part of some of those moments too.</p>
+          <p class="finale-line">Here's to another year of beautiful memories.</p>
+          <p class="finale-line finale-line--emphasis">You are special. Always remember that. ❤️</p>
+        </div>
+
+        <div class="finale-footer" id="finale-footer">
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-diamond"></span>
+            <span class="ornament-line"></span>
+          </div>
+          <p class="finale-signature" id="finale-signature">Made with ❤️, just for you.</p>
+          <button id="btn-replay" class="btn-ghost btn-ghost--replay" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            <span>Experience Again</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Scene Progress Navigation (Unlocked after opening the surprise) -->
+  <nav id="scene-progress" class="scene-progress" aria-label="Journey scenes" aria-hidden="true">
+    <button class="progress-dot is-active" type="button" data-goto="0" aria-label="Scene 1: Introduction"></button>
+    <button class="progress-dot" type="button" data-goto="1" aria-label="Scene 2: Heart Reveal"></button>
+    <button class="progress-dot" type="button" data-goto="2" aria-label="Scene 3: First Moment"></button>
+    <button class="progress-dot" type="button" data-goto="3" aria-label="Scene 4: Personal Letter"></button>
+    <button class="progress-dot" type="button" data-goto="4" aria-label="Scene 5: Second Memory"></button>
+    <button class="progress-dot" type="button" data-goto="5" aria-label="Scene 6: Hello 2027"></button>
+    <button class="progress-dot" type="button" data-goto="6" aria-label="Scene 7: Happy New Year"></button>
+  </nav>
+
+  <!-- GSAP Animation Library -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" crossorigin="anonymous"></script>
+
+  <!-- Application Entry Point -->
+  <script type="module" src="src/js/main.js"></script>
+</body>
+</html>
