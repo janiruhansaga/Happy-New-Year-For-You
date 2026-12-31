@@ -1,7 +1,7 @@
 /**
  * ============================================================================
  *  BACKGROUND MUSIC CONTROLLER
- *  - Respects browser autoplay rules (never plays before first user gesture)
+ *  - Attempts autoplay on page load and falls back to the first user gesture
  *  - Smoothly fades volume in and out with requestAnimationFrame
  *  - Remembers user's play/pause choice for the current session
  *  - Gracefully degrades when public/audio/background-music.mp3 is absent
@@ -27,9 +27,11 @@ export class MusicController {
     this.hasInitialized = false;
     this.fadeRafId = null;
     this.toastTimer = null;
+    this._cleanupAutoplayListeners = null;
 
     this._bindEvents();
     this._renderState();
+    this.attemptAutoplay();
   }
 
   _bindEvents() {
@@ -77,7 +79,68 @@ export class MusicController {
     this.isUnavailable = true;
     this.isPlaying = false;
     this._cancelFade();
+    this._removeAutoplayListeners();
     this._renderState();
+  }
+
+  _removeAutoplayListeners() {
+    if (typeof this._cleanupAutoplayListeners === 'function') {
+      this._cleanupAutoplayListeners();
+      this._cleanupAutoplayListeners = null;
+    }
+  }
+
+  /**
+   * Tries to play automatically as soon as the page loads.
+   * If the browser blocks autoplay with sound, starts immediately
+   * on the very first tap, click, or keypress anywhere on the page.
+   */
+  async attemptAutoplay() {
+    if (this.isUnavailable || this.isPlaying) return true;
+    if (this._getSessionPref() === 'muted') {
+      this._renderState();
+      return false;
+    }
+
+    const started = await this.play({ silentOnMissing: true });
+    if (started) return true;
+
+    this._removeAutoplayListeners();
+
+    let isTrying = false;
+    const events = ['pointerdown', 'touchstart', 'click', 'keydown'];
+
+    const unlock = async (e) => {
+      if (isTrying) return;
+      if (this.toggleBtn && this.toggleBtn.contains(e.target)) {
+        this._removeAutoplayListeners();
+        return;
+      }
+      if (this._getSessionPref() === 'muted' || this.isPlaying || this.isUnavailable) {
+        this._removeAutoplayListeners();
+        return;
+      }
+
+      isTrying = true;
+      const ok = await this.play({ silentOnMissing: true });
+      isTrying = false;
+
+      if (ok) {
+        this._removeAutoplayListeners();
+      }
+    };
+
+    events.forEach((evt) => {
+      document.addEventListener(evt, unlock, { capture: true, passive: true });
+    });
+
+    this._cleanupAutoplayListeners = () => {
+      events.forEach((evt) => {
+        document.removeEventListener(evt, unlock, true);
+      });
+    };
+
+    return false;
   }
 
   /**
@@ -90,10 +153,14 @@ export class MusicController {
       this._renderState();
       return;
     }
-    await this.play({ silentOnMissing: true });
+    const ok = await this.play({ silentOnMissing: true });
+    if (ok) {
+      this._removeAutoplayListeners();
+    }
   }
 
   async toggle() {
+    this._removeAutoplayListeners();
     if (this.isUnavailable) {
       this.showToast('Add public/audio/background-music.mp3 to enable background music.');
       return;
@@ -127,9 +194,13 @@ export class MusicController {
       this._renderState();
       this._fadeVolume(audio.volume, this.targetVolume, this.fadeInMs);
       return true;
-    } catch {
-      // Distinguish between missing/unplayable file vs transient gesture block
-      if (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+    } catch (err) {
+      // Distinguish between missing/unplayable file vs browser autoplay gesture block
+      const isAutoplayBlocked = err?.name === 'NotAllowedError';
+      if (
+        !isAutoplayBlocked &&
+        (audio.error || audio.networkState === HTMLMediaElement.NETWORK_NO_SOURCE)
+      ) {
         this._markUnavailable();
         if (!silentOnMissing) {
           this.showToast('Add public/audio/background-music.mp3 to enable background music.');
