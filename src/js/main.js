@@ -108,6 +108,20 @@ class SurpriseExperience {
       });
     }
     this._setText('finale-signature', SITE_CONFIG.finale.footer.replace(/ ❤️/g, '\u00A0❤️'));
+
+    const promise = SITE_CONFIG.finale.promise;
+    if (promise) {
+      this._setText('finale-promise-kicker', promise.kicker);
+      const promiseQuestion = document.getElementById('finale-promise-question');
+      if (promiseQuestion && typeof promise.question === 'string') {
+        promiseQuestion.innerHTML = this._formatHeartAccent(promise.question);
+      }
+      const replyInput = document.getElementById('finale-reply-input');
+      if (replyInput && typeof promise.placeholder === 'string') {
+        replyInput.placeholder = promise.placeholder;
+      }
+      this._setText('btn-whatsapp-label', promise.buttonLabel);
+    }
   }
 
   _setText(id, text) {
@@ -215,6 +229,9 @@ class SurpriseExperience {
     }
     this._bindClick('btn-newyear-continue', () => this.goToScene(6));
 
+    // Scene 07: Forever Question -> Direct WhatsApp Message
+    this._bindPromiseWhatsAppForm();
+
     // Scene 07: Replay Journey
     this._bindClick('btn-replay', () => {
       this.goToScene(0, { isInitialForward: false });
@@ -233,13 +250,85 @@ class SurpriseExperience {
     // Subtle keyboard navigation once unlocked
     window.addEventListener('keydown', (e) => {
       if (!this.isUnlocked || this.isTransitioning) return;
-      if (e.target.tagName === 'BUTTON') return;
+      const tag = e.target?.tagName;
+      if (tag === 'BUTTON' || tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) {
+        return;
+      }
       if (e.key === 'ArrowRight' && this.currentIndex < this.scenes.length - 1) {
         this.goToScene(this.currentIndex + 1, { isInitialForward: false });
       } else if (e.key === 'ArrowLeft' && this.currentIndex > 0) {
         this.goToScene(this.currentIndex - 1, { isInitialForward: false });
       }
     });
+  }
+
+  _bindPromiseWhatsAppForm() {
+    const form = document.getElementById('finale-promise-card');
+    const input = document.getElementById('finale-reply-input');
+    const feedback = document.getElementById('finale-promise-feedback');
+    const submitBtn = document.getElementById('btn-whatsapp-send');
+    if (!form || !input) return;
+
+    const showFeedback = (msg) => {
+      if (!feedback) return;
+      feedback.textContent = msg;
+      feedback.classList.toggle('is-visible', Boolean(msg));
+    };
+
+    input.addEventListener('input', () => {
+      input.classList.remove('is-invalid');
+      showFeedback('');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const promiseCfg = SITE_CONFIG.finale.promise || {};
+      const reply = input.value.trim();
+
+      if (!reply) {
+        input.classList.add('is-invalid');
+        showFeedback(promiseCfg.emptyHint || 'Please write a little reply before sending ❤️');
+        input.focus();
+        return;
+      }
+
+      const phone = this._normalizeWhatsAppNumber(promiseCfg.whatsappNumber);
+      if (!phone) {
+        showFeedback(
+          promiseCfg.missingNumberHint || 'Please set your WhatsApp number in src/js/config.js'
+        );
+        return;
+      }
+
+      input.classList.remove('is-invalid');
+      showFeedback('');
+
+      if (submitBtn) {
+        const rect = submitBtn.getBoundingClientRect();
+        this.canvasEngine.burstHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      const prefix = typeof promiseCfg.messagePrefix === 'string' ? promiseCfg.messagePrefix : '';
+      const fullMessage = `${prefix}${reply}`;
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(fullMessage)}`;
+
+      const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = waUrl;
+      }
+    });
+  }
+
+  _normalizeWhatsAppNumber(rawNumber) {
+    if (typeof rawNumber !== 'string') return '';
+    // Reject untouched placeholder values like "94XXXXXXXXX"
+    if (/x/i.test(rawNumber)) return '';
+    let digits = rawNumber.replace(/\D/g, '');
+    // Convenience: convert 10-digit Sri Lankan local mobile format (07XXXXXXXX -> 947XXXXXXXX)
+    if (/^07\d{8}$/.test(digits)) {
+      digits = `94${digits.slice(1)}`;
+    }
+    return digits.length >= 8 ? digits : '';
   }
 
   _bindClick(id, handler) {
@@ -380,14 +469,18 @@ class SurpriseExperience {
         });
         break;
 
-      case 6:
+      case 6: {
+        const finaleScene = document.getElementById('scene-finale');
+        if (finaleScene) finaleScene.scrollTop = 0;
         this.choreographer.playSceneFinale({
           heartEmblem: document.getElementById('finale-heart-emblem'),
           heading: document.getElementById('finale-heading'),
           lines: Array.from(document.querySelectorAll('#finale-message .finale-line')),
+          promiseCard: document.getElementById('finale-promise-card'),
           footer: document.getElementById('finale-footer'),
         });
         break;
+      }
 
       default:
         break;
