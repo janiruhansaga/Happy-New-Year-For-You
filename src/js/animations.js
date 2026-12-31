@@ -674,6 +674,10 @@ export class SceneChoreographer {
         line.style.opacity = '1';
         line.style.transform = 'none';
       });
+      if (els.promiseCard) {
+        els.promiseCard.style.opacity = '1';
+        els.promiseCard.style.transform = 'none';
+      }
       els.footer.style.opacity = '1';
       els.footer.style.transform = 'none';
       return;
@@ -682,6 +686,9 @@ export class SceneChoreographer {
     g.set(els.heartEmblem, { autoAlpha: 0, scale: 0.72 });
     g.set(els.heading, { autoAlpha: 0, y: 20 });
     g.set(els.lines, { autoAlpha: 0, y: 18 });
+    if (els.promiseCard) {
+      g.set(els.promiseCard, { autoAlpha: 0, y: 20, scale: 0.98 });
+    }
     g.set(els.footer, { autoAlpha: 0, y: 16 });
 
     const tl = this.registerTimeline(g.timeline());
@@ -711,16 +718,31 @@ export class SceneChoreographer {
           ease: EASE_OUT,
         },
         '-=0.35'
-      )
-      .to(
-        els.footer,
+      );
+
+    if (els.promiseCard) {
+      tl.to(
+        els.promiseCard,
         {
           autoAlpha: 1,
           y: 0,
+          scale: 1,
           duration: 1.05,
           ease: EASE_OUT,
         },
-        '-=0.2'
+        '-=0.25'
       );
+    }
+
+    tl.to(
+      els.footer,
+      {
+        autoAlpha: 1,
+        y: 0,
+        duration: 1.05,
+        ease: EASE_OUT,
+      },
+      '-=0.35'
+    );
   }
 }

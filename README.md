@@ -67,9 +67,14 @@ Playback starts smoothly with a gentle fade-in only after clicking **OPEN YOUR S
 
 ---
 
-## Editing the Personal Message
+## Editing the Personal Message & WhatsApp Reply
 
-Open `src/js/config.js` and edit `SITE_CONFIG.letter.message` (as well as captions, asset paths, or any scene text). Everything on the site updates automatically from that single object.
+Open `src/js/config.js` and edit:
+
+- `SITE_CONFIG.letter.message` — the personal love letter (plus captions, asset paths, or any scene text).
+- `SITE_CONFIG.finale.promise.whatsappNumber` — your WhatsApp phone number in international format (e.g., `94771234567` for Sri Lanka) so her reply to *"Will you stay with me forever? ❤️"* opens directly as a WhatsApp message to you.
+
+Everything on the site updates automatically from that single object.
 
 ---
 

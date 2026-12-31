@@ -100,6 +100,19 @@ Someone who thinks you're special ❤️`,
       "Here's to another year of beautiful memories.",
       'You are special. Always remember that. ❤️',
     ],
+    // Final question + direct WhatsApp reply box
+    promise: {
+      kicker: 'One Last Question',
+      question: 'Will you stay with me forever? ❤️',
+      placeholder: 'Write your reply here...',
+      buttonLabel: 'Send on WhatsApp',
+      // Your WhatsApp number in international format (no "+" or spaces)
+      // Example for Sri Lanka (076 449 2047 -> 94764492047)
+      whatsappNumber: '94764492047',
+      messagePrefix: 'Will you stay with me forever? ❤️\n\nMy answer:\n',
+      emptyHint: 'Please write a little reply before sending ❤️',
+      missingNumberHint: 'Please set your WhatsApp number in src/js/config.js',
+    },
     footer: 'Made with ❤️, just for you.',
   },
 };

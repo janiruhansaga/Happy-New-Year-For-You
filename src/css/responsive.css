@@ -129,6 +129,24 @@
     gap: 10px;
   }
 
+  .finale-promise-card {
+    margin-top: 6px;
+    padding: 18px 16px;
+    gap: 10px;
+  }
+
+  .finale-reply-input {
+    min-height: 82px;
+    padding: 11px 13px;
+    font-size: 0.92rem;
+  }
+
+  .btn-whatsapp {
+    width: 100%;
+    padding: 12px 20px;
+    font-size: 0.74rem;
+  }
+
   .finale-footer {
     margin-top: 10px;
     gap: 12px;
